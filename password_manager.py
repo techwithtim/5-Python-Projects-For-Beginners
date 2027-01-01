@@ -1,10 +1,11 @@
 from cryptography.fernet import Fernet
+import os
 
-'''
+
 def write_key():
     key = Fernet.generate_key()
     with open("key.key", "wb") as key_file:
-        key_file.write(key)'''
+        key_file.write(key)
 
 
 def load_key():
@@ -13,7 +14,8 @@ def load_key():
     file.close()
     return key
 
-
+if not os.exists("key.key"):
+    write_key()
 key = load_key()
 fer = Fernet(key)
 
