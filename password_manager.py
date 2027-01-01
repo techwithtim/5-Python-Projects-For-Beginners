@@ -14,7 +14,7 @@ def load_key():
     file.close()
     return key
 
-if not os.exists("key.key"):
+if not os.path.exists("key.key"):
     write_key()
 key = load_key()
 fer = Fernet(key)
