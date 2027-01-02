@@ -16,6 +16,8 @@ def load_key():
     return key
 
 if not os.path.exists("key.key"):
+    if os.path.exists("passwords.txt")>0:
+        raise FileNotFoundError("Encryption key is missing, but saved passwords exsit.","Restore the original key.key file.")
     write_key()
 key = load_key()
 fer = Fernet(key)
