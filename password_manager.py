@@ -4,7 +4,8 @@ import os
 
 def write_key():
     key = Fernet.generate_key()
-    with open("key.key", "wb") as key_file:
+    fd=os.open("key.key",os.O_WRONGLY|os.O_CREAT|os.O_TRUNC,0o6000)
+    with os.fdopen(fd, "wb") as key_file:
         key_file.write(key)
 
 
